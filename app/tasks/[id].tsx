@@ -17,7 +17,11 @@ export default function TaskScreen() {
 
   if (!task) {
     return (
-      <ScrollView style={styles.screen} contentContainerStyle={styles.container}>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        style={styles.screen}
+        contentContainerStyle={styles.container}
+      >
         <Stack.Screen options={{ title: 'Not found' }} />
         <Text style={styles.title}>Task not found</Text>
         <Text style={styles.text}>No task with id {id}.</Text>
@@ -39,7 +43,11 @@ export default function TaskScreen() {
   }
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.container}>
+    <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
+      style={styles.screen}
+      contentContainerStyle={styles.container}
+    >
       <Stack.Screen options={{ title: task.title }} />
       <Text style={styles.title}>{task.title}</Text>
       <Text style={styles.text}>Status: {task.done ? 'Done' : 'Open'}</Text>

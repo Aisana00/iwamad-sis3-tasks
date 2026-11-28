@@ -7,33 +7,37 @@ export default function TaskListScreen() {
   const { tasks, deleteTask, toggleDone } = useTasks();
 
   return (
-    <View style={styles.screen}>
-      <Pressable
-        onPress={() => router.push('/new')}
-        style={({ pressed }) => [styles.addButton, pressed && styles.addButtonPressed]}
-      >
-        <Text style={styles.addButtonText}>+ New task</Text>
-      </Pressable>
-
-      <Text style={styles.hint}>Swipe a task left to delete it. Long-press a task to mark it done.</Text>
-
-      <FlatList
-        data={tasks}
-        keyExtractor={(item) => String(item.id)}
-        renderItem={({ item }) => (
-          <TaskRow
-            task={item}
-            onPress={() => router.push(`/tasks/${item.id}`)}
-            onDelete={() => deleteTask(item.id)}
-            onToggleDone={() => toggleDone(item.id)}
-          />
-        )}
-        ListEmptyComponent={
-          <Text style={styles.empty}>No tasks yet. Tap "+ New task" to add one.</Text>
-        }
-        contentContainerStyle={styles.list}
-      />
-    </View>
+    <FlatList
+      style={styles.screen}
+      contentInsetAdjustmentBehavior="automatic"
+      contentContainerStyle={styles.list}
+      data={tasks}
+      keyExtractor={(item) => String(item.id)}
+      ListHeaderComponent={
+        <View>
+          <Pressable
+            onPress={() => router.push('/new')}
+            style={({ pressed }) => [styles.addButton, pressed && styles.addButtonPressed]}
+          >
+            <Text style={styles.addButtonText}>+ New task</Text>
+          </Pressable>
+          <Text style={styles.hint}>
+            Swipe a task left to delete it. Long-press a task to mark it done.
+          </Text>
+        </View>
+      }
+      renderItem={({ item }) => (
+        <TaskRow
+          task={item}
+          onPress={() => router.push(`/tasks/${item.id}`)}
+          onDelete={() => deleteTask(item.id)}
+          onToggleDone={() => toggleDone(item.id)}
+        />
+      )}
+      ListEmptyComponent={
+        <Text style={styles.empty}>No tasks yet. Tap "+ New task" to add one.</Text>
+      }
+    />
   );
 }
 
